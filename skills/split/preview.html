@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: var(--font-sans); color: var(--foreground); }
+  .page { display: flex; flex-direction: column; gap: 20px; padding: 4px 0 8px; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0; }
+  .meta { font-size: 13px; color: var(--muted-foreground); margin-top: 4px; }
+  code { font-family: var(--font-mono); font-size: 12px; }
+
+  .map { position: relative; display: grid; grid-template-columns: 180px 1fr; column-gap: 56px; align-items: center; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .wires path { fill: none; stroke: var(--muted-foreground); stroke-opacity: .45; stroke-width: 1.5; }
+  .wires path.open { stroke: var(--warning); stroke-opacity: .8; stroke-dasharray: 4 4; }
+
+  .box { background: var(--card); color: var(--card-foreground); border-radius: var(--radius); padding: 16px; }
+  .source .name { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .source .sub { font-size: 12px; color: var(--muted-foreground); margin-top: 2px; }
+  .stays { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .stays .label { color: var(--foreground); font-weight: 500; }
+  .stays li { font-size: 12px; color: var(--muted-foreground); display: flex; gap: 8px; align-items: baseline; }
+
+  .tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .head { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 22px; height: 22px; border-radius: 25%; flex: none; display: grid; place-items: center; overflow: hidden; }
+  img.avatar { object-fit: contain; }
+  .avatar.glyph { background: currentColor; -webkit-mask: var(--src) center / 18px no-repeat; mask: var(--src) center / 18px no-repeat; }
+  .avatar.mono { background: color-mix(in srgb, currentColor 14%, transparent); font: 700 10px var(--font-mono); }
+  .avatar.emoji { font-size: 16px; }
+  .title { font-size: 14px; font-weight: 600; flex: 1; min-width: 0; }
+  .where { font-size: 12px; color: var(--muted-foreground); margin: 6px 0 0 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .state { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted-foreground); }
+  .dot.progress { background: var(--success); }
+  .dot.todo { background: var(--info); }
+  .dot.open { background: var(--warning); }
+  .brief { margin: 10px 0 0 32px; font-size: 13px; line-height: 1.55; white-space: pre-wrap; color: var(--muted-foreground); }
+  .brief .ask { color: var(--foreground); }
+
+  @media (max-width: 560px) {
+    .map { grid-template-columns: 1fr; row-gap: 12px; }
+    .wires { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <h1 id="h1"></h1>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="map" id="map">
+    <svg class="wires" id="wires"></svg>
+    <div class="box source" id="source"></div>
+    <ol class="tasks" id="tasks"></ol>
+  </div>
+</div>
+<script>
+// The agent replaces DATA and nothing else.
+// state: "progress" | "todo" | "open". "open" means nothing was decided on what comes next.
+// project: the project's entry from projects.py, as printed. "No project" means a scratch thread.
+// ask: for "open" tasks, the last sentence of the brief, which hands the decision back to the user.
+const DATA = {
+  source: "Launch weekend",
+  sourceId: "00000000-0000-0000-0000-000000000000",
+  stays: ["Press deadline check"],
+  tasks: [
+    { title: "Database move", state: "progress",
+      project: { title: "Atlas", icon: null },
+      brief: "the export is done and sitting in scratchpad/export, but we haven't switched the connection string yet. back up the old cluster before we kill it." },
+    { title: "Keyboard design on Android", state: "open",
+      project: { title: "Notes", icon: null },
+      brief: "i said the keyboard design was manageable but not great, and we never landed on what to change.",
+      ask: "read what we said and come back to me with options before you touch anything." },
+    { title: "Domain idea", state: "todo",
+      project: { title: "No project", icon: { kind: "lucide", name: "message-square-dashed", color: "gray" } },
+      brief: "research only. don't buy anything, just bring me a shortlist." }
+  ]
+};
+
+const label = { progress: "In progress", todo: "Not started", open: "Needs your call" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Same order and look as T3's sidebar (ProjectFavicon.tsx, projectIdentity.ts).
+const COLORS = { gray: "#6b7280", red: "#ef4444", orange: "#f97316", amber: "#f59e0b", yellow: "#eab308",
+  lime: "#84cc16", green: "#22c55e", emerald: "#10b981", teal: "#14b8a6", cyan: "#06b6d4", sky: "#0ea5e9",
+  blue: "#3b82f6", indigo: "#6366f1", violet: "#8b5cf6", purple: "#a855f7", fuchsia: "#d946ef", pink: "#ec4899", rose: "#f43f5e" };
+const NAMES = Object.keys(COLORS);
+function monogram(name) {
+  const words = name.normalize("NFKC").trim().match(/[\p{L}\p{N}]+/gu) ?? [];
+  if (!words[0]) return "PR";
+  const glyphs = Array.from(words[0]);
+  const second = glyphs.slice(1).find(g => /\p{N}/u.test(g))
+    ?? (words.length > 1 ? Array.from(words.at(-1))[0] : glyphs.at(-1)) ?? glyphs[0];
+  return Array.from(`${glyphs[0]}${second}`.toUpperCase()).slice(0, 2).join("");
+}
+function monoColor(name) {
+  let i = 0;
+  for (const g of name.normalize("NFKC").trim().toLocaleLowerCase("en-US") || "project") i = (i * 31 + g.codePointAt(0)) % NAMES.length;
+  return NAMES[i];
+}
+function avatar({ title, icon }) {
+  if (icon?.kind === "image") return `<img class="avatar" alt="" src="${esc(icon.path)}">`;
+  if (icon?.kind === "lucide") return `<span class="avatar glyph" style="color:${COLORS[icon.color] ?? COLORS.gray};--src:url(https://unpkg.com/lucide-static@latest/icons/${esc(icon.name)}.svg)"></span>`;
+  if (icon?.kind === "emoji") return `<span class="avatar emoji">${esc(icon.emoji)}</span>`;
+  const text = icon?.kind === "monogram" ? icon.text : monogram(title);
+  const color = icon?.kind === "monogram" ? icon.color : monoColor(title);
+  return `<span class="avatar mono" style="color:${COLORS[color]}">${esc(text)}</span>`;
+}
+
+const n = DATA.tasks.length;
+const open = DATA.tasks.filter(t => t.state === "open").length;
+document.getElementById("h1").textContent = `Split ${DATA.source}`;
+document.getElementById("meta").innerHTML =
+  `${n} new thread${n === 1 ? "" : "s"}` +
+  (open ? `, ${open} waiting on your call` : "") +
+  `. Each one opens with <code>/pickup</code> pointing back here, then its note.`;
+
+document.getElementById("source").innerHTML = `
+  <div class="name">${esc(DATA.source)}</div>
+  <div class="sub">This thread</div>
+  ${DATA.stays.length ? `<ul class="stays"><li class="label">Stays here</li>${DATA.stays.map(s =>
+    `<li><span class="dot"></span>${esc(s)}</li>`).join("")}</ul>` : ""}`;
+
+document.getElementById("tasks").innerHTML = DATA.tasks.map(t => `
+  <li class="box task" data-state="${t.state}">
+    <div class="head">${avatar(t.project)}<span class="title">${esc(t.title)}</span></div>
+    <div class="where">
+      <span>${esc(t.project.title)}</span>
+      <span class="state"><span class="dot ${t.state}"></span>${label[t.state]}</span>
+    </div>
+    <div class="brief">${esc(t.brief)}${t.ask ? ` <span class="ask">${esc(t.ask)}</span>` : ""}</div>
+  </li>`).join("");
+
+function wire() {
+  const map = document.getElementById("map"), svg = document.getElementById("wires");
+  const m = map.getBoundingClientRect(), s = document.getElementById("source").getBoundingClientRect();
+  const x0 = s.right - m.left, y0 = s.top + s.height / 2 - m.top;
+  svg.innerHTML = [...document.querySelectorAll(".task")].map(el => {
+    const r = el.getBoundingClientRect();
+    const x1 = r.left - m.left, y1 = r.top + Math.min(24, r.height / 2) - m.top, dx = (x1 - x0) / 2;
+    return `<path class="${el.dataset.state === "open" ? "open" : ""}" d="M${x0},${y0} C${x0 + dx},${y0} ${x1 - dx},${y1} ${x1},${y1}"/>`;
+  }).join("");
+}
+wire();
+new ResizeObserver(wire).observe(document.getElementById("map"));
+document.querySelectorAll("img").forEach(i => i.addEventListener("load", wire));
+</script>
+</body>
+</html>

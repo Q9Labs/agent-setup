@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explain kit</title>
+<style>
+/*
+  Copy this file, delete the sample figures, and draw new ones with the same classes.
+  It is built for T3's inline html_render frame: no page background or side padding,
+  and every colour is mixed from T3's theme variables so it matches dark and light themes.
+  The fallbacks after each var() keep the file readable when it is opened on its own.
+*/
+:root {
+  --dg-bg: var(--background, Canvas);
+  --dg-ink: var(--foreground, CanvasText);
+  --dg-muted: var(--muted-foreground, #8f8d87);
+  --dg-line: color-mix(in oklab, var(--dg-muted) 85%, transparent);
+  --dg-purple: #6a5fd0; --dg-teal: #1f9a78; --dg-rust: #c2532a; --dg-grey: var(--dg-muted);
+  --dg-fill: 22%; --dg-fill-plain: 16%;
+}
+@media (prefers-color-scheme: dark) { :root { --dg-fill: 52%; --dg-fill-plain: 30%; } }
+.you   { --hue: var(--dg-purple); }
+.sys   { --hue: var(--dg-teal); }
+.hot   { --hue: var(--dg-rust); }
+.plain { --hue: var(--dg-grey); }
+
+.dg { color: var(--dg-ink); font-family: var(--font-sans, ui-sans-serif, -apple-system, sans-serif); }
+.dg p { margin: 0 0 12px; line-height: 1.6; }
+.dg figure { margin: 20px 0 24px; }
+.dg figcaption { text-align: center; color: var(--dg-muted); font-size: 13px; margin-top: 8px; }
+.dg .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 28px; }
+.dg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg svg text { fill: var(--dg-ink); font-family: inherit; text-anchor: middle; dominant-baseline: central; }
+.dg svg .title { font-size: 15px; font-weight: 600; }
+.dg svg .note { font-size: 13px; fill: var(--dg-muted); }
+.dg svg .label { font-size: 15px; font-weight: 500; }
+.dg svg .sub { font-size: 12.5px; }
+.dg svg .mono { font-family: var(--font-mono, ui-monospace, monospace); }
+.dg svg .edge { stroke: var(--dg-line); stroke-width: 1.5; fill: none; marker-end: url(#dg-head); }
+.dg svg .edge.dashed { stroke-dasharray: 4 4; }
+.dg svg .edge.both { marker-start: url(#dg-head-back); }
+.dg svg marker path { stroke: var(--dg-line); }
+.dg svg :is(.you, .sys, .hot, .plain) :is(rect, circle) {
+  fill: color-mix(in oklab, var(--hue) var(--dg-fill), var(--dg-bg));
+  stroke: color-mix(in oklab, var(--hue) 80%, var(--dg-bg));
+  stroke-width: 1;
+}
+.dg svg .plain :is(rect, circle) { fill: color-mix(in oklab, var(--hue) var(--dg-fill-plain), var(--dg-bg)); }
+.dg svg :is(.you, .sys, .hot, .plain) .label { fill: color-mix(in oklab, var(--hue) 12%, var(--dg-ink)); }
+.dg svg :is(.you, .sys, .hot, .plain) .sub { fill: color-mix(in oklab, var(--hue) 45%, var(--dg-ink)); }
+.dg svg .group > rect { fill: color-mix(in oklab, var(--dg-muted) 14%, var(--dg-bg)); stroke: color-mix(in oklab, var(--dg-muted) 35%, var(--dg-bg)); }
+</style>
+</head>
+<body>
+<div class="dg">
+<!-- Shared arrowheads. Every figure uses url(#dg-head). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="dg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="dg-head-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M9 1 L1 5 L9 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+
+<p>A video call is simple at heart: your camera makes a video, and that video has to reach every other person. The first choice is whether you deliver it yourself or hand it to a server.</p>
+
+<!-- Comparison panels: one svg per panel inside .panels, same viewBox and node positions, so they stack on narrow screens. -->
+<figure class="panels">
+  <svg viewBox="0 0 360 290" role="img" aria-label="Without a server you upload three copies">
+    <text class="title" x="180" y="16">No server (mesh)</text>
+    <g class="you"><rect x="20" y="122" width="88" height="48" rx="5"/><text class="label" x="64" y="146">You</text></g>
+    <path class="edge" d="M108 138 L292 70"/>
+    <path class="edge" d="M108 146 L292 146"/>
+    <path class="edge" d="M108 154 L292 222"/>
+    <g class="plain"><circle cx="314" cy="64" r="19"/><text class="sub" x="314" y="64">A</text></g>
+    <g class="plain"><circle cx="314" cy="146" r="19"/><text class="sub" x="314" y="146">B</text></g>
+    <g class="plain"><circle cx="314" cy="228" r="19"/><text class="sub" x="314" y="228">C</text></g>
+    <text class="note" x="180" y="278">You upload 3 copies yourself</text>
+  </svg>
+  <svg viewBox="0 0 360 290" role="img" aria-label="With a server you upload one copy">
+    <text class="title" x="180" y="16">With a server</text>
+    <g class="you"><rect x="20" y="122" width="88" height="48" rx="5"/><text class="label" x="64" y="146">You</text></g>
+    <path class="edge" d="M108 146 L150 146"/>
+    <g class="sys"><rect x="153" y="118" width="96" height="56" rx="5"/><text class="label" x="201" y="146">Server</text></g>
+    <path class="edge" d="M249 132 L294 74"/>
+    <path class="edge" d="M249 146 L292 146"/>
+    <path class="edge" d="M249 160 L294 218"/>
+    <g class="plain"><circle cx="314" cy="64" r="19"/><text class="sub" x="314" y="64">A</text></g>
+    <g class="plain"><circle cx="314" cy="146" r="19"/><text class="sub" x="314" y="146">B</text></g>
+    <g class="plain"><circle cx="314" cy="228" r="19"/><text class="sub" x="314" y="228">C</text></g>
+    <text class="note" x="180" y="278">You upload 1 copy, the server delivers</text>
+  </svg>
+</figure>
+
+<p>Inside the server, Pion does the hard network work for each connection. Your own code only decides which packets go where.</p>
+
+<!-- Zoom-in: a group box with labelled parts; the caption explains the colours. -->
+<figure>
+  <svg viewBox="0 0 720 190" role="img" aria-label="Inside an SFU built on Pion">
+    <g class="plain"><rect x="0" y="82" width="72" height="42" rx="5"/><text class="sub" x="36" y="103">Sender</text></g>
+    <path class="edge" d="M72 103 L104 103"/>
+    <g class="group"><rect x="106" y="8" width="508" height="174" rx="10"/><text class="title" x="360" y="36">Your SFU (a Go program using Pion)</text></g>
+    <g class="sys"><rect x="126" y="60" width="140" height="86" rx="5"/><text class="label" x="196" y="91">Connection A</text><text class="sub" x="196" y="116">Receives media</text></g>
+    <path class="edge" d="M266 103 L287 103"/>
+    <g class="you"><rect x="290" y="60" width="140" height="86" rx="5"/><text class="label" x="360" y="91">Your code</text><text class="sub" x="360" y="116">Forwards packets</text></g>
+    <path class="edge" d="M430 103 L451 103"/>
+    <g class="sys"><rect x="454" y="60" width="140" height="86" rx="5"/><text class="label" x="524" y="91">Connection B</text><text class="sub" x="524" y="116">Sends media</text></g>
+    <path class="edge" d="M594 103 L645 103"/>
+    <g class="plain"><rect x="648" y="82" width="72" height="42" rx="5"/><text class="sub" x="684" y="103">Viewer</text></g>
+  </svg>
+  <figcaption>Teal is Pion's job; purple is the logic your fork adds</figcaption>
+</figure>
+</div>
+</body>
+</html>
