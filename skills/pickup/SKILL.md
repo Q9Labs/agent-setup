@@ -15,6 +15,6 @@ A fresh thread doesn't necessarily mean a fresh approach. They may be perfectly 
 
 If your harness can list or read past threads, use that to find the conversation. Otherwise Claude Code keeps its history under `~/.claude/projects` and Codex under `~/.codex/sessions`. If several could match, ask the user to choose by title and time. For a long history, have a small, fast model read it with the user's current request in mind. Ask for the original passages behind anything that would change what you do. If the wording itself matters, get it verbatim.
 
-If they just says “pickup,” bring them up to speed and stop. Use the same short, self-contained brief as a catchup. A reference alone doesn't transfer ownership. If they name a task to continue, carry on with that task. Move only the responsibilities you're taking over. A fresh start on the approach doesn't mean resetting live work or data.
+If they just say “pickup,” bring them up to speed and stop. Use the same short, self-contained brief as a catchup. A reference alone doesn't transfer ownership. If they name a task to continue, carry on with that task. Move only the responsibilities you're taking over. A fresh start on the approach doesn't mean resetting live work or data.
 
 Resolve what you can before bringing an old question back to them.

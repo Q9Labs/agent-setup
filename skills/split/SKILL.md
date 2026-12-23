@@ -26,7 +26,7 @@ The user dumps many asks into one thread to get them off their plate. Split this
 
 ## The brief
 
-Write a short handoff in plain English. Say what's done, where the work lives and what the new thread should do. Quote the user directly when their exact words matter. Make it clear which instructions are their and which ideas the previous agent proposed.
+Write a short handoff in plain English. Say what's done, where the work lives and what the new thread should do. Quote the user directly when their exact words matter. Make it clear which instructions are theirs and which ideas the previous agent proposed.
 
 Treat only decisions the thread actually made as settled. When the next step is open, say what's unclear and end with a sentence that hands the call back, such as "read what we said and come back to me with options before you touch anything." In `DATA`, put that sentence in `ask` and set `state: "open"`, so the preview flags it.
 
