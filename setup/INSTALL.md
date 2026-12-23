@@ -23,7 +23,7 @@ This is an example for someone called Sam. Copy the shape and replace every deta
 
 > I've had a look, and this is what I'd set up. Say "go" to accept it all, or tell me what to change.
 >
-> 1. **Skills:** I'd install 44 of the 45 for Claude Code and Codex. You already have your own `deck`, so I'd leave that one alone.
+> 1. **Skills:** I'd install 43 of the 44 for Claude Code and Codex. You already have your own `deck`, so I'd leave that one alone.
 > 2. **You:** I'd call you Sam and give times in London time. When are you usually away or asleep, so I save questions for later?
 > 3. **Doing things without asking:** I'd commit, push and open pull requests on my own. I'd check with you before merging, deploying to production, publishing a package or spending any money. Want me to do more or less than that?
 > 4. **Models:** You have Claude and Codex but not Gemini, so the council would run three models instead of four. Is that OK?

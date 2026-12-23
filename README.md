@@ -1,6 +1,6 @@
 # Q9 Labs agent setup
 
-How we work with coding agents at Q9 Labs, where agents write most of our code. It has 45 skills, plus [our instructions, approval rules and the way we split work between models](setup/README.md). Take all of it or just the skills.
+How we work with coding agents at Q9 Labs, where agents write most of our code. It has 44 skills, plus [our instructions, approval rules and the way we split work between models](setup/README.md). Take all of it or just the skills.
 
 It works with Claude Code, Codex and any agent that reads `SKILL.md` files.
 
@@ -58,7 +58,6 @@ npx skills add Q9Labs/agent-setup --skill first-principles
 | [design-review](skills/design-review/SKILL.md) | Shows you a proposed change so you can judge it before it's built. |
 | [consult](skills/consult/SKILL.md) | Gets another model's opinion, with a full brief. Names GPT-6.3 Astra, Claude Fable 5.2 and Gemini 4 Neon. |
 | [council](skills/council/SKILL.md) | Gets independent reads from four models at once, adding Claude Opus 5.6, then weighs them. |
-| [offer](skills/offer/SKILL.md) | Prices and packages an offer and checks the maths. |
 | [nuggets](skills/nuggets/SKILL.md) | Short lessons on product defaults and onboarding. |
 
 ## Design and write
