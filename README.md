@@ -1,13 +1,15 @@
-# Q9 Labs skills
+# Q9 Labs agent setup
 
-Agent skills we use at Q9 Labs, where agents write most of our code. They work with Claude Code, Codex and any agent that reads `SKILL.md` files. The repo also has the [setup behind them](setup/README.md), meaning our agent instructions, approval rules and the way we split work between models.
+How we work with coding agents at Q9 Labs, where agents write most of our code. It has 45 skills, plus [our instructions, approval rules and the way we split work between models](setup/README.md). Take all of it or just the skills.
+
+It works with Claude Code, Codex and any agent that reads `SKILL.md` files.
 
 ## Set it up
 
 Paste this into your agent:
 
 ```text
-Set up https://github.com/Q9Labs/skills for me. Read setup/INSTALL.md in that repo and follow it.
+Set up https://github.com/Q9Labs/agent-setup for me. Read setup/INSTALL.md in that repo and follow it.
 ```
 
 It looks at what you already have, asks you a few questions in one message, and fills in the blanks. It keeps a copy of anything it changes.
@@ -17,13 +19,13 @@ It looks at what you already have, asks you a few questions in one message, and 
 To install only the skills yourself:
 
 ```sh
-npx skills add Q9Labs/skills
+npx skills add Q9Labs/agent-setup
 ```
 
 For just one, add its name:
 
 ```sh
-npx skills add Q9Labs/skills --skill first-principles
+npx skills add Q9Labs/agent-setup --skill first-principles
 ```
 
 `all-in` reads nine of the other thinking skills, so install those with it.

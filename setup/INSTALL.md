@@ -36,7 +36,7 @@ Then wait for the answer. If they skip a question, use the default below and say
 ## 3. Install the skills
 
 ```sh
-npx -y skills add Q9Labs/skills -g -y --agent claude-code codex --skill '*'
+npx -y skills add Q9Labs/agent-setup -g -y --agent claude-code codex --skill '*'
 ```
 
 Name only the agents they use. For a smaller set, list names after `--skill`. If they already have a skill with the same name, you must add `--exclude <name>`, or the install can replace theirs. `all-in` needs the nine thinking skills it reads.

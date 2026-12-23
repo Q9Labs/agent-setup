@@ -18,7 +18,7 @@ These are cleaned copies of files in daily use. Names, machines, accounts and pr
 The easy way is to let your agent do it. Paste this in:
 
 ```text
-Set up https://github.com/Q9Labs/skills for me. Read setup/INSTALL.md in that repo and follow it.
+Set up https://github.com/Q9Labs/agent-setup for me. Read setup/INSTALL.md in that repo and follow it.
 ```
 
 By hand, copy the files into `~/.agents/docs/`, fill in the blanks, and link `AGENTS.md` to `~/.claude/CLAUDE.md` for Claude Code and `~/.codex/AGENTS.md` for Codex. If you already have either file, merge them first.
