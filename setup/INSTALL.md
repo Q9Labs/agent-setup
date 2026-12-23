@@ -23,7 +23,7 @@ This is an example for someone called Sam. Copy the shape and replace every deta
 
 > I've had a look, and this is what I'd set up. Say "go" to accept it all, or tell me what to change.
 >
-> 1. **Skills:** I'd install all 45 for Claude Code and Codex. You already have your own `deck`, so I'd leave that one alone.
+> 1. **Skills:** I'd install 44 of the 45 for Claude Code and Codex. You already have your own `deck`, so I'd leave that one alone.
 > 2. **You:** I'd call you Sam and give times in London time. When are you usually away or asleep, so I save questions for later?
 > 3. **Doing things without asking:** I'd commit, push and open pull requests on my own. I'd check with you before merging, deploying to production, publishing a package or spending any money. Want me to do more or less than that?
 > 4. **Models:** You have Claude and Codex but not Gemini, so the council would run three models instead of four. Is that OK?
@@ -50,7 +50,7 @@ Name only the agents they use. For a smaller set, list names after `--skill`. If
    | Blank | If they didn't say |
    | --- | --- |
    | `{{NAME}}` | The name from git |
-   | `{{TIME_ZONE}}` | The machine's time zone |
+   | `{{TIME_ZONE}}` | The machine's time zone. If they want UTC, drop "never UTC" from that line |
    | `{{AWAY_HOURS}}` | Remove that sentence. When they do say, it's their local time, so name the zone |
    | `{{SPEND_LIMIT}}` | `$0`, so any spending gets asked about |
    | `{{MACHINES}}` | One bullet for this machine. With several, one bullet each, saying how to reach it and what runs there |
@@ -62,7 +62,7 @@ Name only the agents they use. For a smaller set, list names after `--skill`. If
 4. Fit `approvals.md` to their answer. Unless they clearly said yes, move merging, production deploys and publishing packages from "Already decided" up to "Ask first".
 5. Fit the model table in `delegation.md`, and the lists in the `consult` and `council` skills, to the models they can use. Show any swap to the user, and don't pretend a missing model ran. If they work in one thread at a time, tell them the Main and Orchestrator part is optional and offer to remove it.
 6. Copy `tool-accounts.example.md` to `~/.agents/docs/tool-accounts.md` only if they want it. Replace the made-up rows with real ones or delete them, and never write a password, key or token in it. If they don't want it, remove the Accounts line from `AGENTS.md` and the mention in `approvals.md`.
-7. Connect it, so every agent reads one file. If they already have a `CLAUDE.md` or Codex `AGENTS.md`, put their text at the top of `~/.agents/docs/AGENTS.md`, word for word, under its own heading. Where the two disagree, theirs wins, so take our line out. Check the originals are in the backup, then replace them with links:
+7. Connect it, so every agent reads one file. If they already have a `CLAUDE.md` or Codex `AGENTS.md`, put their text at the top of `~/.agents/docs/AGENTS.md`, word for word, keeping its own headings. Where the two disagree, theirs wins, so take our line out. If one of their rules limits something `approvals.md` allows, such as "never commit to main", add that limit there too. Check the originals are in the backup, then replace them with links:
 
    ```sh
    ln -sfn ~/.agents/docs/AGENTS.md ~/.claude/CLAUDE.md
@@ -74,7 +74,7 @@ Name only the agents they use. For a smaller set, list names after `--skill`. If
 ## 5. Check it
 
 - `grep -rn '{{' ~/.agents/docs` finds nothing from these files.
-- Every file path named in `AGENTS.md` exists.
+- Every path our part of `AGENTS.md` names exists. Fix or remove any line that points nowhere, and leave the paths in their own notes alone.
 - `npx -y skills ls -g` shows the skills you installed.
 - Everything they had before is still there or in the backup.
 
