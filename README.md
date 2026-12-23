@@ -1,6 +1,32 @@
 # Q9 Labs skills
 
-Agent skills we use at Q9 Labs, where agents write most of our code. They work with Claude Code, Codex and any agent that reads `SKILL.md` files.
+Agent skills we use at Q9 Labs, where agents write most of our code. They work with Claude Code, Codex and any agent that reads `SKILL.md` files. The repo also has the [setup behind them](setup/README.md), meaning our agent instructions, approval rules and the way we split work between models.
+
+## Set it up
+
+Paste this into your agent:
+
+```text
+Set up https://github.com/Q9Labs/skills for me. Read setup/INSTALL.md in that repo and follow it.
+```
+
+It looks at what you already have, asks you a few questions in one message, and fills in the blanks. It keeps a copy of anything it changes.
+
+**If you're the agent,** follow [setup/INSTALL.md](setup/INSTALL.md) from the top. Don't copy the setup files as they are, because they contain blanks only the user can fill.
+
+To install only the skills yourself:
+
+```sh
+npx skills add Q9Labs/skills
+```
+
+For just one, add its name:
+
+```sh
+npx skills add Q9Labs/skills --skill first-principles
+```
+
+`all-in` reads nine of the other thinking skills, so install those with it.
 
 ## Think
 
@@ -29,7 +55,7 @@ Agent skills we use at Q9 Labs, where agents write most of our code. They work w
 | [explore-options](skills/explore-options/SKILL.md) | Puts competing approaches through the same test. |
 | [design-review](skills/design-review/SKILL.md) | Shows you a proposed change so you can judge it before it's built. |
 | [consult](skills/consult/SKILL.md) | Gets another model's opinion, with a full brief. Names GPT-6.3 Astra, Claude Fable 5.2 and Gemini 4 Neon. |
-| [council](skills/council/SKILL.md) | Gets independent reads from the same three models at once, then weighs them. |
+| [council](skills/council/SKILL.md) | Gets independent reads from four models at once, adding Claude Opus 5.6, then weighs them. |
 | [offer](skills/offer/SKILL.md) | Prices and packages an offer and checks the maths. |
 | [nuggets](skills/nuggets/SKILL.md) | Short lessons on product defaults and onboarding. |
 
@@ -76,26 +102,11 @@ Agent skills we use at Q9 Labs, where agents write most of our code. They work w
 
 We ran burn-tests on our video-call product and deleted about 180k lines of tests in one PR. A second model checked the deletion against the list of customer journeys, and the gaps it found were put back before merge.
 
-## Install
-
-```sh
-npx skills add Q9Labs/skills
-```
-
-For just one, add its name:
-
-```sh
-npx skills add Q9Labs/skills --skill first-principles
-```
-
-`all-in` reads nine of the other thinking skills, so install those with it.
-
-Or copy a folder from `skills/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
-
 ## Also worth installing
 
 - [draw-icons](https://github.com/ronykax/skills) by ronykax draws custom icon sets.
 - [mobile-skills](https://github.com/hhushhas/mobile-skills) covers app store submission, screenshots and widgets.
+- [q9stack](https://github.com/realhasanshoaib/q9stack) is our starting point for new TypeScript apps, with type, lint, style and architecture checks already set up.
 
 ## License
 

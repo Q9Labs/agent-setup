@@ -10,6 +10,8 @@ The user wants a second model's thinking, not its labour. You stay the lead: you
    - **GPT-6.3 Astra at xhigh** for checking a plan, an analysis or technical reasoning.
    - **Gemini 4 Neon at xhigh** for an independent third read.
 
+   Run Claude Opus 5.6 at xhigh when the user asks for it.
+
    If the one you need isn't available, say so and let the user choose another. Never swap it quietly.
 
 2. **Write one file** next to your other notes for this work. It starts with this opening, word for word:
@@ -30,6 +32,8 @@ The user wants a second model's thinking, not its labour. You stay the lead: you
    ```sh
    # Claude Fable 5.2
    claude -p --model claude-fable-5-2 --effort high --tools "" --strict-mcp-config < brief.md
+   # Claude Opus 5.6
+   claude -p --model claude-opus-5-6 --effort xhigh --tools "" --strict-mcp-config < brief.md
    # GPT-6.3 Astra
    codex exec -m gpt-6.3-astra -c model_reasoning_effort='"xhigh"' --sandbox read-only --skip-git-repo-check - < brief.md
    # Gemini 4 Neon, through the Antigravity CLI

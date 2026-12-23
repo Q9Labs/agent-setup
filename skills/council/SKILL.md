@@ -5,12 +5,13 @@ description: "Use only when the user says council."
 
 The user wants independent reads from models of different providers. You stay the lead: you gather the material, the council members judge it read-only, and you weigh what they return.
 
-1. **Pick the members.** Use the models the user names. When they give a number, run only that many. Otherwise run these three in parallel:
+1. **Pick the members.** Use the models the user names. When they give a number, run only that many. Otherwise run these four in parallel:
    - GPT-6.3 Astra at xhigh
    - Claude Fable 5.2 at high
+   - Claude Opus 5.6 at xhigh
    - Gemini 4 Neon at xhigh
 
-   They come from three providers on purpose, because models from one family tend to share blind spots.
+   They span three providers on purpose, because models from one family tend to share blind spots.
 
    A named member that is unavailable is reported, never replaced by another model.
 
@@ -23,6 +24,7 @@ The user wants independent reads from models of different providers. You stay th
    ```sh
    codex exec -m gpt-6.3-astra -c model_reasoning_effort='"xhigh"' --sandbox read-only --skip-git-repo-check - < brief.md > astra.log
    claude -p --model claude-fable-5-2 --effort high --tools "Read" --strict-mcp-config < brief.md > fable.log
+   claude -p --model claude-opus-5-6 --effort xhigh --tools "Read" --strict-mcp-config < brief.md > opus.log
    agy -p "$(cat brief.md)" --model gemini-4-neon-xhigh --mode plan > neon.log
    ```
 
